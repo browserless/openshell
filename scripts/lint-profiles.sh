@@ -69,6 +69,13 @@ download() {
 }
 download "openshell-$cli_target.tar.gz" openshell-checksums-sha256.txt
 download "openshell-gateway-$gateway_target.tar.gz" openshell-gateway-checksums-sha256.txt
+# From v0.1.11 the Docker compute driver ships as its own binary, listed in the
+# CLI checksums. The gateway finds it next to itself. Older releases build the
+# driver into the gateway and have no such asset.
+driver_asset="openshell-driver-docker-$gateway_target.tar.gz"
+if grep -q " $driver_asset\$" "$work/openshell-checksums-sha256.txt"; then
+  download "$driver_asset" openshell-checksums-sha256.txt
+fi
 
 openshell="$work/bin/openshell"
 gateway="$work/bin/openshell-gateway"
