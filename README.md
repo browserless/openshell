@@ -2,7 +2,11 @@
 
 Give an agent running in an [NVIDIA OpenShell](https://github.com/NVIDIA/OpenShell) sandbox a real browser, without installing one in the sandbox.
 
-This repository holds OpenShell **provider profiles** for [Browserless](https://www.browserless.io). A provider profile tells OpenShell where a credential may be sent. Your Browserless API token stays in the OpenShell gateway: the sandbox's environment holds a placeholder, and OpenShell puts the real token on requests to Browserless only.
+This repository holds OpenShell **provider profiles** for [Browserless](https://www.browserless.io/?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=intro). A provider profile tells OpenShell where a credential may be sent. Your Browserless API token stays in the OpenShell gateway: the sandbox's environment holds a placeholder, and OpenShell puts the real token on requests to Browserless only.
+
+Part of **[Browserless](https://www.browserless.io/?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=top-banner)**: real browsers for AI agents and automation, in our cloud or yours.
+
+[Get a free API key](https://www.browserless.io/signup/email?plan=free&utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=cta-api-key) · [Docs](https://docs.browserless.io/ai-integrations/nvidia-openshell?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=cta-docs) · [Install](#install)
 
 ---
 
@@ -23,7 +27,7 @@ openshell provider create --name browserless --type browserless \
 
 Then attach the provider to a sandbox with `--provider browserless`. Inside the sandbox, `BROWSERLESS_TOKEN` holds a placeholder, not the token.
 
-No account yet? Sign up at [browserless.io/signup/email](https://www.browserless.io/signup/email) and copy the API token from [account.browserless.io](https://account.browserless.io).
+No account yet? [Sign up for free](https://www.browserless.io/signup/email?plan=free&utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=install) and copy the API token from [account.browserless.io](https://account.browserless.io/?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=install).
 
 ### Pin a version
 
@@ -129,9 +133,23 @@ OPENSHELL_VERSION=v0.1.8 scripts/lint-profiles.sh
 
 - OpenShell: [github.com/NVIDIA/OpenShell](https://github.com/NVIDIA/OpenShell) and the [provider docs](https://docs.nvidia.com/openshell/latest/how-it-works/providers/overview)
 - NemoClaw: [github.com/NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw)
-- Browserless docs: [docs.browserless.io](https://docs.browserless.io)
+- Browserless docs: [docs.browserless.io](https://docs.browserless.io?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=docs) and the [OpenShell guide](https://docs.browserless.io/ai-integrations/nvidia-openshell?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=docs)
 - Hosted MCP server: [`https://mcp.browserless.io/mcp`](https://mcp.browserless.io/mcp)
 - Report a security issue: [SECURITY.md](SECURITY.md)
+
+---
+
+## More from Browserless
+
+- [`browserless`](https://github.com/browserless/browserless): headless browsers for Puppeteer and Playwright, in Docker or our cloud.
+- [`browserless-mcp`](https://github.com/browserless/browserless-mcp): give any AI agent a real browser through the Model Context Protocol.
+- [`browserless-cli`](https://github.com/browserless/browserless-cli): turn logins from your local browser into reusable cloud profiles, from your terminal.
+- [`bap-py`](https://github.com/browserless/bap-py): Python client for the Browser Automation Protocol (BAP).
+- Other plugins: [Claude Code](https://github.com/browserless/claude-plugin), [Cursor](https://github.com/browserless/cursor-mcp-plugin), [Gemini CLI](https://github.com/browserless/gemini-extension), [n8n](https://github.com/browserless/n8n-nodes-browserless-api), [Dify](https://github.com/browserless/dify-plugin).
+- Framework examples: [LangChain](https://github.com/browserless/browserless-langchain), [LlamaIndex](https://github.com/browserless/browserless-llamaindex), [Agno](https://github.com/browserless/browserless-agno), [Mastra](https://github.com/browserless/mastra-cookbook).
+- [All repositories](https://github.com/browserless)
+
+[YouTube](https://www.youtube.com/@browserless) · [Blog](https://www.browserless.io/blog?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=footer) · [Changelog](https://www.browserless.io/changelog?utm_source=github&utm_medium=referral&utm_campaign=openshell&utm_content=footer) · [Status](https://status.browserless.io/) · [X](https://x.com/browserless) · [LinkedIn](https://www.linkedin.com/company/browserless)
 
 ---
 
