@@ -117,7 +117,7 @@ scripts/smoke.sh               The quick check above
 assets/logo.svg                Browserless logo
 ```
 
-CI runs `scripts/lint-profiles.sh` against the latest OpenShell release and against 0.1.8 on every pull request and once a week. It runs on Linux with Docker and a kernel with Landlock; locally:
+CI runs `scripts/lint-profiles.sh` against OpenShell 0.1.12 and 0.1.8 on every pull request and once a week. It runs on Linux with Docker and a kernel with Landlock; locally:
 
 ```shell
 OPENSHELL_VERSION=v0.1.8 scripts/lint-profiles.sh

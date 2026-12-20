@@ -2,7 +2,7 @@
 
 The profiles here need **OpenShell 0.1.8 or newer**. They were tested on 0.1.8: REST, BrowserQL, Puppeteer, Playwright (CDP and native), durable sessions, the LON and AMS regions, the hosted MCP server, and the Stripe Link approval flow. Earlier releases are not supported.
 
-CI lints and imports every profile, and starts a sandbox with a provider built from each to check that the gateway accepts its policy, against the latest OpenShell release and against 0.1.8 on each pull request and once a week.
+CI lints and imports every profile, and starts a sandbox with a provider built from each to check that the gateway accepts its policy, against OpenShell 0.1.12 and 0.1.8 on each pull request and once a week. 0.1.12 is the newest release CI can run: from 0.1.13 the core release no longer publishes the Docker compute driver that the check's gateway needs, so CI stays on 0.1.12 until the driver can be downloaded again.
 
 ## What 0.1.8 changed
 

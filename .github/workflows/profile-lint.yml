@@ -25,8 +25,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # latest: what new users install. v0.1.8: the oldest supported release.
-        openshell: [latest, v0.1.8]
+        # v0.1.12: the newest release that publishes the Docker compute driver
+        # the throwaway gateway needs; v0.1.13 dropped it from the core release.
+        # Go back to `latest` once the driver has a downloadable home again.
+        # v0.1.8: the oldest supported release.
+        openshell: [v0.1.12, v0.1.8]
 
     steps:
       - uses: actions/checkout@v7.0.1
