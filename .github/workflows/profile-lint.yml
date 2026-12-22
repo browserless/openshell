@@ -25,11 +25,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # v0.1.12: the newest release that publishes the Docker compute driver
-        # the throwaway gateway needs; v0.1.13 dropped it from the core release.
-        # Go back to `latest` once the driver has a downloadable home again.
+        # latest: what new users install. From 0.1.13 the core release does not
+        # publish openshell-driver-docker; the lint script installs that binary
+        # from the newest release that still does.
         # v0.1.8: the oldest supported release.
-        openshell: [v0.1.12, v0.1.8]
+        openshell: [latest, v0.1.8]
 
     steps:
       - uses: actions/checkout@v7.0.1

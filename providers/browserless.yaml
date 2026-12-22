@@ -86,14 +86,28 @@ endpoints:
       - { method: "*", path: "/config/" }
       - { method: "*", path: "/**/config" }
       - { method: "*", path: "/**/config/" }
-  # BrowserQL, on every path that ends in /bql or continues after /bql/,
-  # including URLs that carry a path prefix. `*` also matches `/`. Each
-  # request must be a single anonymous operation (named operations are
-  # denied). Every query and mutation is allowed except `reconnect`, which
-  # hands the live browser to another client; agents that need to keep a
-  # browser between connections use durable sessions (POST /session) instead.
-  - { host: "production-*.browserless.io", port: 443, path: "/*/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
-  - { host: "production-*.browserless.io", port: 443, path: "/*/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  # BrowserQL. Each request must be a single anonymous operation (named
+  # operations are denied). Every query and mutation is allowed except
+  # `reconnect`, which hands the live browser to another client; agents that
+  # need to keep a browser between connections use durable sessions
+  # (POST /session) instead.
+  #
+  # Paths are listed one browser at a time. OpenShell 0.1.13 treats `*` as
+  # matching `/`, so `/*/bql` also matches the `/e/<id>/` WebSocket routes
+  # below. A more specific WebSocket endpoint cannot drop these GraphQL deny
+  # rules, and the gateway rejects the profile. The same overlap rejects
+  # `/e/*/chromium/bql`. Worker-pinned BrowserQL URLs are still HTTP, so the
+  # REST endpoint above handles them; it does not apply these GraphQL rules.
+  - { host: "production-*.browserless.io", port: 443, path: "/chromium/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chromium/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chrome/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chrome/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/stealth/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/stealth/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chromium/stealth/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chromium/stealth/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chrome/stealth/bql", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
+  - { host: "production-*.browserless.io", port: 443, path: "/chrome/stealth/bql/*", protocol: graphql, access: full, enforcement: enforce, deny_rules: [{ operation_type: mutation, fields: [reconnect] }, { operation_type: query, operation_name: "?*" }, { operation_type: mutation, operation_name: "?*" }, { operation_type: subscription, operation_name: "?*" }] }
   # CDP and Playwright WebSocket upgrades. Client messages are JSON text.
   - { host: "production-*.browserless.io", port: 443, path: "/", protocol: websocket, access: read-write, enforcement: enforce }
   - { host: "production-*.browserless.io", port: 443, path: "/chromium", protocol: websocket, access: read-write, enforcement: enforce }

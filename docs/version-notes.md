@@ -2,7 +2,13 @@
 
 The profiles here need **OpenShell 0.1.8 or newer**. They were tested on 0.1.8: REST, BrowserQL, Puppeteer, Playwright (CDP and native), durable sessions, the LON and AMS regions, the hosted MCP server, and the Stripe Link approval flow. Earlier releases are not supported.
 
-CI lints and imports every profile, and starts a sandbox with a provider built from each to check that the gateway accepts its policy, against OpenShell 0.1.12 and 0.1.8 on each pull request and once a week. 0.1.12 is the newest release CI can run: from 0.1.13 the core release no longer publishes the Docker compute driver that the check's gateway needs, so CI stays on 0.1.12 until the driver can be downloaded again.
+CI lints and imports every profile, and starts a sandbox with a provider built from each to check that the gateway accepts its policy, against the latest OpenShell release and against 0.1.8 on each pull request and once a week.
+
+## What 0.1.13 changed
+
+OpenShell 0.1.13 treats `*` in a path as matching `/`. A BrowserQL pattern such as `/*/bql` then also matches the worker-pinned WebSocket routes under `/e/<id>/`. Those routes use `protocol: websocket` and are more specific, and 0.1.13 rejects that overlap when the BrowserQL endpoint has deny rules. The main profile lists each BrowserQL path on its own (`/chromium/bql`, `/chrome/bql`, `/stealth/bql`, `/chromium/stealth/bql`, `/chrome/stealth/bql`, and the same paths with a trailing `/*`) so the patterns do not overlap. A worker-pinned pattern such as `/e/*/chromium/bql` overlaps those WebSocket routes too, so it is not listed. Those URLs are still HTTP and are handled by the REST endpoint, which does not apply the BrowserQL deny rules.
+
+From 0.1.13 the core release also stops publishing `openshell-driver-docker`. The gateway still will not start that driver until the binary is installed next to it. `scripts/lint-profiles.sh` installs the archive when the release publishes it, and otherwise the newest release that still did.
 
 ## What 0.1.8 changed
 
