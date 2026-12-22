@@ -10,7 +10,9 @@
 # with the Docker compute driver, and removes everything on exit. Linux only
 # (x86_64 or aarch64); needs curl, Docker, and a kernel with Landlock.
 #
-#   OPENSHELL_VERSION        release tag to test, v0.1.8 or newer (default: latest)
+#   OPENSHELL_VERSION        release tag to test, v0.1.8 or newer, or `latest`
+#                            (default: v0.1.12, the newest release that still
+#                            publishes the Docker compute driver; see below)
 #   OPENSHELL_PORT           local gateway port (default: 17670)
 #   OPENSHELL_BIND_ADDRESS   gateway listen address (default: 0.0.0.0). Keep a
 #                            wildcard address: sandbox containers reach the
@@ -21,7 +23,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-version="${OPENSHELL_VERSION:-latest}"
+version="${OPENSHELL_VERSION:-v0.1.12}"
 port="${OPENSHELL_PORT:-17670}"
 sandbox_image="${OPENSHELL_SANDBOX_IMAGE:-node:26-trixie-slim}"
 export OPENSHELL_BIND_ADDRESS="${OPENSHELL_BIND_ADDRESS:-0.0.0.0}"
@@ -35,11 +37,17 @@ case "$(uname -m)" in
     ;;
 esac
 
+# Resolve `latest` to its tag: the driver check below depends on the version.
 if [ "$version" = latest ]; then
-  base_url=https://github.com/NVIDIA/OpenShell/releases/latest/download
-else
-  base_url="https://github.com/NVIDIA/OpenShell/releases/download/$version"
+  latest_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/NVIDIA/OpenShell/releases/latest)"
+  version="${latest_url##*/}"
 fi
+if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+  echo "OPENSHELL_VERSION must be a release tag such as v0.1.12, or latest; got: $version" >&2
+  exit 1
+fi
+echo "OpenShell release: $version"
+base_url="https://github.com/NVIDIA/OpenShell/releases/download/$version"
 
 work="$(mktemp -d)"
 gateway_pid=""
@@ -69,6 +77,19 @@ download() {
 }
 download "openshell-$cli_target.tar.gz" openshell-checksums-sha256.txt
 download "openshell-gateway-$gateway_target.tar.gz" openshell-gateway-checksums-sha256.txt
+# Releases before v0.1.11 build the Docker compute driver into the gateway.
+# v0.1.11 and v0.1.12 ship it as its own binary, listed in the CLI checksums;
+# the gateway finds it next to itself. From v0.1.13 the core release no longer
+# publishes the driver at all, and without it the gateway cannot start.
+driver_asset="openshell-driver-docker-$gateway_target.tar.gz"
+if grep -q " $driver_asset\$" "$work/openshell-checksums-sha256.txt"; then
+  download "$driver_asset" openshell-checksums-sha256.txt
+elif [ "$(printf '%s\n' v0.1.11 "$version" | sort -V | head -n 1)" = v0.1.11 ]; then
+  echo "OpenShell $version does not publish $driver_asset, and its gateway has no" >&2
+  echo "built-in Docker driver, so the throwaway gateway cannot start. Use a release" >&2
+  echo "that publishes the driver, for example OPENSHELL_VERSION=v0.1.12." >&2
+  exit 1
+fi
 
 openshell="$work/bin/openshell"
 gateway="$work/bin/openshell-gateway"
