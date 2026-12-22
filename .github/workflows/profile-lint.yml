@@ -25,7 +25,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # latest: what new users install. v0.1.8: the oldest supported release.
+        # latest: what new users install. From 0.1.13 the core release does not
+        # publish openshell-driver-docker; the lint script installs that binary
+        # from the newest release that still does.
+        # v0.1.8: the oldest supported release.
         openshell: [latest, v0.1.8]
 
     steps:

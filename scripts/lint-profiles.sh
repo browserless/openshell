@@ -16,7 +16,8 @@
 # without openshell-driver-docker. When the log says the binary is missing,
 # this installs it from the newest core release that still published it.
 #
-#   OPENSHELL_VERSION        release tag to test, v0.1.8 or newer (default: latest)
+#   OPENSHELL_VERSION        release tag to test, v0.1.8 or newer, or latest
+#                            (default: latest)
 #   OPENSHELL_PORT           local gateway port (default: 17670)
 #   OPENSHELL_BIND_ADDRESS   gateway listen address (default: 0.0.0.0). Keep a
 #                            wildcard address: sandbox containers reach the
@@ -41,11 +42,17 @@ case "$(uname -m)" in
     ;;
 esac
 
+# Resolve `latest` to its tag: the driver check below depends on the version.
 if [ "$version" = latest ]; then
-  base_url=https://github.com/NVIDIA/OpenShell/releases/latest/download
-else
-  base_url="https://github.com/NVIDIA/OpenShell/releases/download/$version"
+  latest_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/NVIDIA/OpenShell/releases/latest)"
+  version="${latest_url##*/}"
 fi
+if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+  echo "OPENSHELL_VERSION must be a release tag such as v0.1.12, or latest; got: $version" >&2
+  exit 1
+fi
+echo "OpenShell release: $version"
+base_url="https://github.com/NVIDIA/OpenShell/releases/download/$version"
 
 work="$(mktemp -d)"
 gateway_pid=""
